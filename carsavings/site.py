@@ -238,6 +238,9 @@ _THUMB = re.compile(r"https://resize\.thingiverse\.com/\?url=https://cdn\.thingi
                     r"(.+)&w=292&h=219&fit=contain&cbg=white&n=-1")
 _EBAY_IMG = re.compile(r"https://i\.ebayimg\.com/images/g/([^/]+)/s-l500\.webp")
 
+# A link to eBay itself, in any country (ebay.com, ebay.ca).
+_EBAY_LINK = re.compile(r"https?://([^/?#]+\.)?ebay\.", re.I)
+
 
 def slugify(name: str) -> str:
     s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode("ascii")
@@ -367,9 +370,9 @@ def _funnel(rows, things, priceable, scale_n, counted_n, as_deployed=False):
 
     as_deployed rebuilds the Sep 2 funnel instead. Its stage 3 counted every
     priceable row with a query, whether or not eBay returned listings; stage 4
-    counted eBay matches only, while the counted rows include 36 priced
-    elsewhere; and stage 5 subtracted the scale-guard rows from stage 4, which
-    had already left them out, so its 4,488 is low by 24.
+    counted rows with src eBay only, while 36 counted rows have another src;
+    and stage 5 subtracted the scale-guard rows from stage 4, which had
+    already left them out, so its 4,488 is low by 24.
     """
     if as_deployed:
         searched = sum(1 for r in rows if is_priceable(r) and r["q"])
@@ -396,9 +399,12 @@ def full_meta(rows, slug_of, generated, source, as_deployed=False) -> dict:
     # the median over every counted row, as the paper takes it; deployed, it left out the
     # rows with no saving
     spp = [r["spp"] for r in counted if r["spp"] > 0 or not as_deployed]
-    m["medianSpp"] = round(statistics.median(spp), 2) if spp else 0
+    # taken in whole cents, so half a cent rounds up, as the paper rounds it
+    m["medianSpp"] = int(statistics.median(round(100 * x) for x in spp) + 0.5) / 100 if spp else 0
     if not as_deployed:
-        m["ebayN"] = sum(1 for r in counted if r["src"] == "eBay")
+        # by the listing's link, as the paper counts it: an eBay page that the DuckDuckGo
+        # fallback found counts too, though its src is "DuckDuckGo web"
+        m["ebayN"] = sum(1 for r in counted if _EBAY_LINK.match(r["surl"]))
     m["headN"], m["headShare"] = _head_share(counted)
     scale = [r for r in rows if r["sx"]]
     m["funnel"] = _funnel(rows, m["things"], m["priceable"], len(scale), m["counted"], as_deployed)

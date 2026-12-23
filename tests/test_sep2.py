@@ -60,8 +60,9 @@ class Sep2(unittest.TestCase):
         deployed = site.full_meta(self.rows, slugs.__getitem__, "2026-09-02", "x", as_deployed=True)
         self.assertEqual([s["n"] for s in meta["funnel"]], [9190, 8985, 8962, 4552, 4328])
         self.assertEqual([s["n"] for s in deployed["funnel"]], [9190, 8985, 8962, 4512, 4488, 4328])
-        # the median over all 4,328 counted rows; deployed, it left out the 8 with no saving
-        self.assertEqual((meta["medianSpp"], meta["ebayN"]), (13.46, 4292))
+        # the median over all 4,328 counted rows; deployed, it left out the 8 with no saving.
+        # ebayN goes by the link, so it has the 12 eBay pages found through DuckDuckGo
+        self.assertEqual((meta["medianSpp"], meta["ebayN"]), (13.46, 4304))
         self.assertEqual(deployed["medianSpp"], 13.47)
         self.assertNotIn("ebayN", deployed)
         with tempfile.TemporaryDirectory() as tmp:
