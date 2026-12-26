@@ -1,6 +1,6 @@
 # Thingiverse car-parts savings
 
-This is the code for the study of what consumers save by 3-D printing car parts from Thingiverse instead of buying them, and for its review site, savings-review.vercel.app. It follows the paper draft (3dp_repair_v1jmp), the methods write-up (Methods - Printable Car Parts Savings), the pages that were deployed on Vercel, and the Thingiverse email thread.
+This is the code for the study of what consumers save by 3-D printing car parts from Thingiverse instead of buying them, and for its review site, savings-review.vercel.app. It implements the method described in the paper. This version dates from 12 October 2026, after the 2 September run that the paper's figures start from; [Known differences from the Sep 2 run](#known-differences-from-the-sep-2-run) lists what changed.
 
 The offline half is checked against the 2 September 2026 run. From the Sep 2 rows, the site builder with `--as-deployed` reproduces all 80 deployed pages byte for byte; without it, the builder corrects the places where the deployed pages contradict the paper (listed under "Corrections to the deployed pages"). Step 5 re-derives every stored figure on all 9,190 rows. Romain's sheet produces the same 9,190 Things with the same download counts and vehicles.
 
