@@ -4,7 +4,7 @@ This is the code for the study of what consumers save by 3-D printing car parts 
 
 The offline half is checked against the 2 September 2026 run. From the Sep 2 rows, the site builder with `--as-deployed` reproduces all 80 deployed pages byte for byte; without it, the builder corrects the places where the deployed pages contradict the paper (listed under "Corrections to the deployed pages"). Step 5 re-derives every stored figure on all 9,190 rows. Romain's sheet produces the same 9,190 Things with the same download counts and vehicles.
 
-The live half is written to the paper, and every part of it has run live. On 12 October 2026 the small test below ran end to end with browser cookies and an OpenAI key: Thingiverse pages and files, eBay searches, GPT-5.6 Luna for the three AI steps, and real slices in OrcaSlicer 2.4.2 through orcaslicer-mcp 0.1.16. The 17-Thing sample ran live the same day. The DuckDuckGo fallback and the slicer's Remote API have also run live. The three prompts are written from the paper's descriptions, so expect classifications and listings to differ somewhat from Sep 2. Start with the small test below.
+The live half is written to the paper, and every part of it has run live. On 12 October 2026 the small test below ran end to end with browser cookies and an OpenAI key: Thingiverse pages and files, eBay searches, GPT-5.6 Luna for the three AI steps, and real slices in OrcaSlicer 2.4.2 through orcaslicer-mcp 0.1.16. The 17-Thing sample ran live the same day. The DuckDuckGo fallback and the slicer's Remote API have also run live. Expect classifications and listings to differ somewhat from Sep 2. Start with the small test below.
 
 ## How the paper maps to the code
 
